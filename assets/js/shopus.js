@@ -179,13 +179,17 @@ var priceslider = function () {
       document.getElementById("slider-margin-value-min"),
       document.getElementById("slider-margin-value-max"),
     ];
-    tooltipSlider.noUiSlider.on("update", function (values, handle, unencoded) {
-      formatValues[0].innerHTML = "Р¦РµРЅР°: " + formatBynPrice(values[0]);
-      formatValues[1].innerHTML = formatBynPrice(values[1]);
+    tooltipSlider.noUiSlider.on("update", function (values) {
+      formatValues[0].textContent = "Цена: " + formatBynRangeValue(values[0]);
+      formatValues[1].textContent = formatBynRangeValue(values[1]);
     });
   }
 };
 priceslider();
+
+function formatBynRangeValue(value) {
+  return `${Math.round(Number(value) || 0)} BYN`;
+}
 
 function formatBynPrice(value) {
   const normalizedValue = String(value).replace(".", ",");
