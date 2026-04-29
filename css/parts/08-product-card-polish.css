@@ -1,0 +1,346 @@
+/*
+ * Product card polish.
+ * Final override layer for Russian content after the legacy stylesheet was split.
+ */
+
+.arrival-section .row > *,
+.flash-sale-section .row > *,
+.weekly-sale-section .row > *,
+.product-sidebar-section .row > * {
+  display: flex;
+}
+
+.arrival-section .product-wrapper,
+.flash-sale-section .product-wrapper,
+.weekly-sale-section .product-wrapper,
+.product-sidebar-section .product-wrapper {
+  height: auto;
+  min-height: 46rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(174, 28, 154, 0.08);
+  border-radius: 1.2rem;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(35, 37, 50, 0.08);
+}
+
+.arrival-section .product-wrapper .product-img,
+.flash-sale-section .product-wrapper .product-img,
+.weekly-sale-section .product-wrapper .product-img,
+.product-sidebar-section .product-wrapper .product-img {
+  height: 27rem;
+  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #fbf8fb 100%);
+}
+
+.arrival-section .product-wrapper .product-img img,
+.flash-sale-section .product-wrapper .product-img img,
+.weekly-sale-section .product-wrapper .product-img img,
+.product-sidebar-section .product-wrapper .product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.arrival-section .product-wrapper .product-info,
+.flash-sale-section .product-wrapper .product-info,
+.weekly-sale-section .product-wrapper .product-info,
+.product-sidebar-section .product-wrapper .product-info {
+  flex: 1;
+  margin: 0;
+  padding: 1.5rem 2.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.arrival-section .product-wrapper .ratings,
+.flash-sale-section .product-wrapper .ratings,
+.weekly-sale-section .product-wrapper .ratings,
+.product-sidebar-section .product-wrapper .ratings {
+  min-height: 1.8rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.arrival-section .product-wrapper .product-description,
+.flash-sale-section .product-wrapper .product-description,
+.weekly-sale-section .product-wrapper .product-description,
+.product-sidebar-section .product-wrapper .product-description {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.arrival-section .product-wrapper .product-details,
+.flash-sale-section .product-wrapper .product-details,
+.weekly-sale-section .product-wrapper .product-details,
+.product-sidebar-section .product-wrapper .product-details {
+  min-height: 5.2rem;
+  color: #232532;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.arrival-section .product-wrapper .price,
+.flash-sale-section .product-wrapper .price,
+.weekly-sale-section .product-wrapper .price,
+.product-sidebar-section .product-wrapper .price {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2.8rem;
+}
+
+.arrival-section .product-wrapper .product-cart-btn,
+.flash-sale-section .product-wrapper .product-cart-btn,
+.weekly-sale-section .product-wrapper .product-cart-btn,
+.product-sidebar-section .product-wrapper .product-cart-btn {
+  position: static;
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.arrival-section .product-wrapper .product-btn,
+.flash-sale-section .product-wrapper .product-btn,
+.weekly-sale-section .product-wrapper .product-btn,
+.product-sidebar-section .product-wrapper .product-btn {
+  min-height: 4.6rem;
+  padding: 1.2rem 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2.4rem 0 1.2rem 0;
+  background: rgba(174, 28, 154, 0.12);
+  color: #AE1C9A;
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.arrival-section .product-wrapper:hover .product-btn,
+.flash-sale-section .product-wrapper:hover .product-btn,
+.weekly-sale-section .product-wrapper:hover .product-btn,
+.product-sidebar-section .product-wrapper:hover .product-btn {
+  background: #AE1C9A;
+  color: #FFFFFF;
+}
+
+.arrival-section .product-wrapper .product-cart-items,
+.flash-sale-section .product-wrapper .product-cart-items,
+.weekly-sale-section .product-wrapper .product-cart-items,
+.product-sidebar-section .product-wrapper .product-cart-items {
+  bottom: 1.4rem;
+}
+
+.arrival-section .product-wrapper:hover .product-cart-items,
+.flash-sale-section .product-wrapper:hover .product-cart-items,
+.weekly-sale-section .product-wrapper:hover .product-cart-items,
+.product-sidebar-section .product-wrapper:hover .product-cart-items {
+  bottom: 2.4rem;
+}
+
+.top-selling-section .row > *,
+.best-product .best-product-section .row > * {
+  display: flex;
+}
+
+.top-selling-section .product-wrapper {
+  height: auto;
+  min-height: 22rem;
+  padding: 2rem 2rem 6rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.8rem;
+  overflow: hidden;
+  border: 1px solid rgba(174, 28, 154, 0.07);
+  border-radius: 1.2rem;
+  background: #FFFFFF;
+  box-shadow: 0 14px 36px rgba(35, 37, 50, 0.08);
+}
+
+.top-selling-section .product-wrapper .product-img {
+  flex: 0 0 17.2rem;
+  width: 17.2rem;
+  height: 17.6rem;
+  padding: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: rgba(174, 28, 154, 0.08);
+}
+
+.top-selling-section .product-wrapper .product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.top-selling-section .product-wrapper .product-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.top-selling-section .product-wrapper .ratings {
+  margin: 0 0 0.8rem;
+}
+
+.top-selling-section .product-wrapper .product-details {
+  min-height: auto;
+  max-width: 100%;
+  color: #232532;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.top-selling-section .product-wrapper .price {
+  margin-top: 1.5rem;
+  justify-content: flex-start;
+}
+
+.top-selling-section .product-wrapper .product-cart-btn {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+}
+
+.top-selling-section .product-wrapper .product-btn {
+  min-height: 5rem;
+  padding: 1.3rem 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2.4rem 0 1.2rem 0;
+  background: rgba(174, 28, 154, 0.12);
+  color: #AE1C9A;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.top-selling-section .product-wrapper:hover .product-btn {
+  background: #AE1C9A;
+  color: #FFFFFF;
+}
+
+.best-product .best-product-section .product-wrapper {
+  height: auto;
+  min-height: 33.5rem;
+  padding: 0 0 1.8rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(174, 28, 154, 0.07);
+  border-radius: 1.2rem;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(35, 37, 50, 0.07);
+}
+
+.best-product .best-product-section .product-img {
+  height: 19.5rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #fbf8fb 100%);
+}
+
+.best-product .best-product-section .product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.best-product .best-product-section .product-info {
+  flex: 1;
+  margin: 0;
+  padding: 1.4rem 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.best-product .best-product-section .product-details {
+  min-height: 4.2rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.best-product .best-product-section .price {
+  margin-top: auto;
+}
+
+@media (max-width: 991px) {
+  .top-selling-section .product-wrapper {
+    min-height: 24rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .arrival-section .product-wrapper,
+  .flash-sale-section .product-wrapper,
+  .weekly-sale-section .product-wrapper,
+  .product-sidebar-section .product-wrapper {
+    min-height: 42rem;
+  }
+
+  .arrival-section .product-wrapper .product-img,
+  .flash-sale-section .product-wrapper .product-img,
+  .weekly-sale-section .product-wrapper .product-img,
+  .product-sidebar-section .product-wrapper .product-img {
+    height: 24rem;
+  }
+
+  .top-selling-section .product-wrapper {
+    min-height: 23rem;
+    padding: 1.6rem 1.6rem 5.8rem;
+    gap: 1.4rem;
+  }
+
+  .top-selling-section .product-wrapper .product-img {
+    flex-basis: 13.5rem;
+    width: 13.5rem;
+    height: 15rem;
+  }
+
+  .top-selling-section .product-wrapper .product-details {
+    font-size: 1.8rem;
+  }
+
+  .best-product .best-product-section .product-wrapper {
+    min-height: 34rem;
+  }
+}
