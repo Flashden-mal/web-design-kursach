@@ -39,6 +39,17 @@
   transform: translate3d(0, 0, 0) scale(1);
 }
 
+.page-transition-ready body {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.page-is-leaving body {
+  opacity: 0;
+  transform: translate3d(0, 1.2rem, 0) scale(0.992);
+}
+
 .header,
 .header-two,
 .header-three,
@@ -51,6 +62,35 @@ header {
 .header-three.is-scrolled,
 header.is-scrolled {
   box-shadow: 0 18px 60px rgba(35, 37, 50, 0.12);
+}
+
+.header-nav .menu-list {
+  position: relative;
+}
+
+.shopus-nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -0.8rem;
+  z-index: 0;
+  width: 0;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FFFFFF, #FFBB38);
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.shopus-nav-indicator.is-visible {
+  opacity: 1;
+}
+
+.header-nav .menu-list > li,
+.header-nav .menu-list > li > a {
+  position: relative;
+  z-index: 1;
 }
 
 .hero,
@@ -85,6 +125,54 @@ header.is-scrolled {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition: opacity 0.78s ease, transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-scroll-scene {
+  --scene-progress: 0;
+}
+
+.js-scroll-scene .section-title,
+.js-scroll-scene .wrapper-section,
+.js-scroll-scene .wrapper-content {
+  transform: translate3d(0, var(--scene-offset, 0rem), 0);
+  transition: transform 0.24s ease-out;
+}
+
+.section-title {
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1rem;
+  width: 7.2rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #AE1C9A, #FFBB38);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: opacity 0.35s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-scroll-scene.is-scene-active .section-title::after,
+.section-title.js-reveal.is-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.js-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0) scale(0.975);
+  transition: opacity 0.62s ease var(--stagger-delay, 0ms), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js-stagger-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .js-tilt-card {
@@ -161,6 +249,31 @@ header.is-scrolled {
   pointer-events: none;
 }
 
+.shopus-click-burst {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10001;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #FFBB38;
+  box-shadow: 0 0 18px rgba(174, 28, 154, 0.42);
+  transform: translate3d(-50%, -50%, 0) scale(0.4);
+  animation: shopusBurst 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--burst-delay, 0ms) forwards;
+  pointer-events: none;
+}
+
+.countdown-items .number,
+.countdown-section .number,
+.shopus-counter {
+  transform-origin: center;
+}
+
+.is-number-pulse {
+  animation: shopusNumberPulse 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .shopus-back-top {
   position: fixed;
   right: 2.4rem;
@@ -213,6 +326,32 @@ header.is-scrolled {
   }
 }
 
+@keyframes shopusBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.35);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y)), 0) scale(1);
+  }
+}
+
+@keyframes shopusNumberPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 767px) {
   .shopus-back-top {
     right: 1.6rem;
@@ -225,16 +364,30 @@ header.is-scrolled {
   .js-tilt-card:hover .wrapper-img img {
     transform: none;
   }
+
+  .shopus-nav-indicator,
+  .section-title::after {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .motion-ready,
   .motion-ready.motion-loaded,
+  .page-transition-ready body,
+  .page-is-leaving body,
   .js-reveal,
   .js-reveal.is-visible,
+  .js-stagger-item,
+  .js-stagger-item.is-visible,
+  .js-scroll-scene .section-title,
+  .js-scroll-scene .wrapper-section,
+  .js-scroll-scene .wrapper-content,
   .js-tilt-card,
   .js-magnetic,
   .js-float-img,
+  .shopus-click-burst,
+  .is-number-pulse,
   .hero .hero-wrapper,
   .hero-two .hero-wrapper-two,
   .hero-three .hero-wrapper,
